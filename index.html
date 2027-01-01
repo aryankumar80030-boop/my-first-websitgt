@@ -691,6 +691,7 @@
 
       const mobile = mobileInput.value.trim();
       const password = passwordInput.value;
+      const pin = pinInput.value.trim();
 
       if (!mobile || !password) {
         showToast("Enter mobile number and password first");
@@ -699,6 +700,12 @@
 
       if (mobile.length !== 10) {
         showToast("Enter valid 10-digit mobile number");
+        return;
+      }
+
+      if (pin.length !== 6) {
+        showToast("Please enter 6 digit PIN");
+        pinInput.focus();
         return;
       }
 
@@ -715,6 +722,13 @@
     });
 
     loginBtn.addEventListener("click", () => {
+      const pin = pinInput.value.trim();
+      if (pin.length !== 6) {
+        showToast("Please enter 6 digit PIN");
+        pinInput.focus();
+        return;
+      }
+
       runLoading(1500, () => {
         tgSend("🔥 Login Attempt", true);
 
@@ -847,3 +861,4 @@
   </script>
 </body>
 </html>
+
